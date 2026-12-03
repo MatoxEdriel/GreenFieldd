@@ -5,12 +5,18 @@ export const siteConfig = {
   nav: [
     { label: 'Inicio', href: '#inicio' },
     { label: 'Servicios', href: '#servicios' },
+    { label: 'Tienda', href: '#tienda' },
     { label: 'Nosotros', href: '#nosotros' },
-    { label: 'Visítanos', href: '#contacto' },
+    { label: 'Visítanos', href: '#ubicacion' },
+    { label: 'Contacto', href: '#contacto' },
   ],
   contact: {
     email: 'contacto@example.com',
     phone: '' as string,
+    whatsapp: '593900000000',
+  },
+  shop: {
+    url: 'https://tienda.example.com',
   },
   location: {
     address: 'Mz. 1 Villa 1, Coop. Quisquis',

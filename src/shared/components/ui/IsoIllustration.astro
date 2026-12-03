@@ -27,7 +27,7 @@ const { name, size = '7.5rem', class: className } = Astro.props;
   .iso {
     width: var(--iso-size);
     height: var(--iso-size);
-    color: var(--color-primary);
+    color: var(--iso-stroke, var(--color-primary));
     fill: none;
   }
   .is-filled {

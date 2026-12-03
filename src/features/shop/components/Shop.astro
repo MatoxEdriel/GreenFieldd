@@ -1,0 +1,57 @@
+---
+import IsoIllustration from '@shared/components/ui/IsoIllustration.astro';
+import Button from '@shared/components/ui/Button.astro';
+import Container from '@shared/components/ui/Container.astro';
+import { siteConfig } from '@shared/config/site';
+---
+
+<section id="tienda" class="shop">
+  <Container class="shop__row">
+    <IsoIllustration name="tienda" size="clamp(7rem, 11vw, 9.5rem)" />
+    <div class="shop__text">
+      <p class="shop__eyebrow" data-reveal>Tienda virtual</p>
+      <h2 class="shop__title" data-reveal>Lleva el vivero a tu casa</h2>
+      <p class="shop__body" data-reveal>Compra en línea y recibe tus plantas.</p>
+    </div>
+    <div data-reveal>
+      <Button href={siteConfig.shop.url} variant="light" external>Ir a la tienda ↗</Button>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .shop {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    --iso-stroke: var(--color-text-inverse);
+    --iso-fill: var(--color-bg-inverse);
+    --color-on-media: var(--color-text-inverse);
+  }
+  :global(.shop__row) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+  .shop__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    margin: 0 0 0.75rem;
+  }
+  .shop__title {
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    margin: 0 0 0.6rem;
+  }
+  .shop__body {
+    margin: 0;
+    opacity: 0.75;
+  }
+  @media (max-width: 760px) {
+    :global(.shop__row) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

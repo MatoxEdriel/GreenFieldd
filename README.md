@@ -31,7 +31,11 @@ src/
 │   │   ├── data/       # Contenido/datos estáticos
 │   │   ├── types.ts
 │   │   └── index.ts    # API pública de la feature
-│   └── contact/
+│   ├── shop/          # Tienda virtual (enlace externo)
+│   ├── clients/
+│   ├── manifesto/
+│   ├── location/
+│   └── contact/       # WhatsApp con tema prellenado
 ├── shared/             # Código compartido entre features
 │   ├── components/
 │   │   ├── ui/         # Button, Container, Section...

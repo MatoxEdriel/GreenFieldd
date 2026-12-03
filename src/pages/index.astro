@@ -2,17 +2,21 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { Hero } from '@features/hero';
 import { Services } from '@features/services';
+import { Shop } from '@features/shop';
 import { Clients } from '@features/clients';
 import { About } from '@features/about';
 import { Manifesto } from '@features/manifesto';
+import { Location } from '@features/location';
 import { Contact } from '@features/contact';
 ---
 
 <BaseLayout>
   <Hero />
   <Services />
+  <Shop />
   <Clients />
   <About />
   <Manifesto />
+  <Location />
   <Contact />
 </BaseLayout>
