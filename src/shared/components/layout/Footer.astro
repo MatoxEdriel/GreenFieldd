@@ -1,22 +1,87 @@
 ---
 import Container from '@shared/components/ui/Container.astro';
 import { siteConfig } from '@shared/config/site';
+import { directionsUrl } from '@shared/utils/maps';
 
 const year = new Date().getFullYear();
+const links = siteConfig.nav.filter((item) => item.href !== '#inicio');
+const { email, phone } = siteConfig.contact;
 ---
 
 <footer class="footer">
   <Container>
-    <p>© {year} {siteConfig.name}. Todos los derechos reservados.</p>
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#inicio" class="footer__logo">{siteConfig.name}</a>
+        <p class="footer__tagline">Plantas cultivadas con paciencia.</p>
+      </div>
+
+      <nav aria-label="Pie de página">
+        <ul class="footer__list">
+          {links.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <ul class="footer__list">
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        {phone && <li><a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a></li>}
+        <li><a href={directionsUrl} target="_blank" rel="noopener">{siteConfig.location.city}</a></li>
+      </ul>
+    </div>
+
+    <p class="footer__bottom">© {year} {siteConfig.name}</p>
   </Container>
 </footer>
 
 <style>
   .footer {
-    padding-block: 2rem;
+    padding-block: clamp(3.5rem, 7vw, 5rem) 2rem;
     background: var(--color-bg-inverse);
     color: var(--color-text-inverse);
-    text-align: center;
-    font-size: 0.9rem;
+  }
+  .footer__top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--color-border-inverse);
+  }
+  .footer__logo {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    text-decoration: none;
+  }
+  .footer__tagline {
+    margin: 0.5rem 0 0;
+    opacity: 0.65;
+  }
+  .footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.95rem;
+  }
+  .footer__list a {
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.3s var(--ease-out);
+  }
+  .footer__list a:hover {
+    opacity: 1;
+  }
+  .footer__bottom {
+    margin: 1.75rem 0 0;
+    font-size: 0.8rem;
+    opacity: 0.5;
+  }
+  @media (max-width: 720px) {
+    .footer__top {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
