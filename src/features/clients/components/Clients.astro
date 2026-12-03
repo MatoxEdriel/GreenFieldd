@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import Section from '@shared/components/ui/Section.astro';
+import { clients } from '../data/clients';
+---
+
+<Section id="clientes" title="Empresas que confían en nosotros">
+  <div class="marquee" data-reveal>
+    <div class="marquee__track">
+      {[0, 1].map((copy) => (
+        <ul class="marquee__list" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {clients.map((client) => (
+            <li class="marquee__item">
+              {client.logo ? (
+                <Image src={client.logo} alt={client.name} height={48} class="marquee__logo" />
+              ) : (
+                <span class="marquee__name">{client.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, currentColor 12%, currentColor 88%, transparent);
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 45s linear infinite;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  .marquee__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 5.5rem);
+    padding: 0 clamp(3rem, 6vw, 5.5rem) 0 0;
+    margin: 0;
+    list-style: none;
+  }
+  .marquee__item {
+    display: flex;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 5.5rem);
+    white-space: nowrap;
+  }
+  .marquee__item::after {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    opacity: 0.6;
+  }
+  .marquee__name {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    color: var(--color-text-muted);
+    transition: color 0.5s var(--ease-out);
+  }
+  .marquee__item:hover .marquee__name {
+    color: var(--color-primary);
+  }
+  .marquee__logo {
+    height: 3rem;
+    width: auto;
+    filter: grayscale(1);
+    opacity: 0.7;
+    transition: filter 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
+  }
+  .marquee__item:hover .marquee__logo {
+    filter: none;
+    opacity: 1;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      mask-image: none;
+    }
+    .marquee__track {
+      animation: none;
+      width: auto;
+    }
+    .marquee__list {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0;
+      row-gap: 1.5rem;
+    }
+    .marquee__list[aria-hidden] {
+      display: none;
+    }
+  }
+</style>
