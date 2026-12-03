@@ -7,9 +7,9 @@ export function initServicesAnimations(root: HTMLElement): void {
     const paths = card.querySelectorAll<SVGPathElement>('[data-service-icon] path');
     gsap.from(paths, {
       drawSVG: 0,
-      duration: 1.8,
-      stagger: 0.12,
-      ease: 'power2.inOut',
+      duration: 2.6,
+      stagger: 0.1,
+      ease: 'sine.inOut',
       scrollTrigger: { trigger: card, start: 'top 85%' },
     });
   });

@@ -10,8 +10,8 @@ export function initAboutAnimations(root: HTMLElement): void {
     { clipPath: 'inset(100% 0% 0% 0%)' },
     {
       clipPath: 'inset(0% 0% 0% 0%)',
-      duration: 1.6,
-      ease: 'expo.out',
+      duration: 2,
+      ease: 'power3.out',
       scrollTrigger: { trigger: frame, start: 'top 80%' },
     },
   );
@@ -22,7 +22,7 @@ export function initAboutAnimations(root: HTMLElement): void {
     {
       yPercent: 8,
       ease: 'none',
-      scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true },
+      scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
     },
   );
 }

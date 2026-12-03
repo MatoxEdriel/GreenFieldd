@@ -9,11 +9,11 @@ export function initReveals(): void {
     return;
   }
 
-  gsap.set(elements, { autoAlpha: 0, y: 40 });
+  gsap.set(elements, { autoAlpha: 0, y: 24 });
   ScrollTrigger.batch(elements, {
     start: 'top 88%',
     once: true,
     onEnter: (batch) =>
-      gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12, ease: 'power3.out' }),
+      gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.5, stagger: 0.15, ease: 'power2.out' }),
   });
 }

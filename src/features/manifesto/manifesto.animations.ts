@@ -12,7 +12,7 @@ export function initManifestoAnimations(root: HTMLElement): void {
       opacity: 1,
       stagger: 0.1,
       ease: 'none',
-      scrollTrigger: { trigger: text, start: 'top 75%', end: 'bottom 45%', scrub: true },
+      scrollTrigger: { trigger: text, start: 'top 75%', end: 'bottom 45%', scrub: 1 },
     },
   );
 }
