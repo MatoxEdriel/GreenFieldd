@@ -3,19 +3,20 @@ import IsoIllustration from '@shared/components/ui/IsoIllustration.astro';
 import Container from '@shared/components/ui/Container.astro';
 import { siteConfig } from '@shared/config/site';
 
-const { lat, lng, address, city, mapsQuery, references } = siteConfig.location;
+const { lat, lng, address, city, mapsQuery } = siteConfig.location;
 const { email } = siteConfig.contact;
 const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapsQuery)}&z=16&hl=es&output=embed`;
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 ---
 
 <section id="contacto" class="visit">
-  <Container class="visit__grid">
+  <Container class="visit__row">
+    <IsoIllustration name="ubicacion" size="clamp(7rem, 11vw, 9.5rem)" class="visit__art" />
+
     <div class="visit__info">
-      <IsoIllustration name="referencia" size="6.5rem" class="visit__art" />
       <p class="visit__eyebrow" data-reveal>Visítanos</p>
-      <h2 class="visit__title" data-reveal>{references[0]}</h2>
-      <p class="visit__address" data-reveal>{address} · {city}</p>
+      <h2 class="visit__title" data-reveal>Te esperamos en el vivero</h2>
+      <p class="visit__address" data-reveal>{address}<br />{city}</p>
       <div class="visit__links" data-reveal>
         <a href={directionsUrl} target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a>
         <a href={`mailto:${email}`}>Escríbenos <span aria-hidden="true">→</span></a>
@@ -35,17 +36,14 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
 
 <style>
   .visit {
-    padding-block: var(--space-section);
+    padding-block: clamp(4rem, 8vw, 7rem);
     --iso-fill: var(--color-bg);
   }
-  :global(.visit__grid) {
+  :global(.visit__row) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    gap: clamp(2.5rem, 6vw, 6rem);
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: clamp(2rem, 4vw, 4rem);
     align-items: center;
-  }
-  .visit :global(.visit__art) {
-    margin: 0 0 1.5rem -0.75rem;
   }
   .visit__eyebrow {
     text-transform: uppercase;
@@ -55,18 +53,17 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
     margin: 0 0 0.75rem;
   }
   .visit__title {
-    font-size: clamp(2rem, 3.6vw, 3rem);
-    max-width: 14ch;
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
     margin: 0 0 1rem;
   }
   .visit__address {
     color: var(--color-text-muted);
-    margin: 0 0 2rem;
+    margin: 0 0 1.75rem;
   }
   .visit__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 1.75rem;
   }
   .visit__links a {
     color: var(--color-primary);
@@ -81,7 +78,7 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
     transform: translateX(4px);
   }
   .visit__map {
-    aspect-ratio: 4 / 3;
+    height: clamp(14rem, 22vw, 18rem);
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--color-surface);
@@ -97,8 +94,16 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
   .visit__map:hover iframe {
     filter: none;
   }
-  @media (max-width: 860px) {
-    :global(.visit__grid) {
+  @media (max-width: 960px) {
+    :global(.visit__row) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .visit__map {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 560px) {
+    :global(.visit__row) {
       grid-template-columns: 1fr;
     }
   }

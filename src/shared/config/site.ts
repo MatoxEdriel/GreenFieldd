@@ -16,7 +16,6 @@ export const siteConfig = {
     address: 'Mz. 1 Villa 1, Coop. Quisquis',
     city: 'Guayaquil, Ecuador',
     postalCode: '090507',
-    references: ['Frente a la FACSO'],
     mapsQuery: 'Vivero Campoverde Campoverde Sixto Ivan',
     lat: -2.1613101,
     lng: -79.9193013,
