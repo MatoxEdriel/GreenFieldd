@@ -3,15 +3,17 @@ import { getImage } from 'astro:assets';
 import Container from '@shared/components/ui/Container.astro';
 import { clients } from '../data/clients';
 
-const AREA = 11;
+const AREA = 15;
 
 const logos = await Promise.all(
   clients.map(async (client) => {
-    const image = await getImage({ src: client.logo, format: 'webp', height: 160 });
+    const image = await getImage({ src: client.logo, format: 'webp', height: 200 });
+    const color = await getImage({ src: client.logoColor, format: 'webp', height: 200 });
     const ratio = client.logo.width / client.logo.height;
     return {
       name: client.name,
       src: image.src,
+      colorSrc: color.src,
       width: Math.sqrt(AREA * ratio),
       height: Math.sqrt(AREA / ratio),
     };
@@ -38,7 +40,9 @@ const sequence = [...logos, ...logos];
                   role="img"
                   aria-label={logo.name}
                   style={`--logo: url(${logo.src}); --w: ${logo.width.toFixed(2)}rem; --h: ${logo.height.toFixed(2)}rem;`}
-                />
+                >
+                  <img class="marquee__color" src={logo.colorSrc} alt="" loading="lazy" decoding="async" />
+                </span>
               </li>
             ))}
           </ul>
@@ -61,7 +65,7 @@ const sequence = [...logos, ...logos];
     margin: 0 0 2.75rem;
   }
   .marquee {
-    max-width: 52rem;
+    max-width: 76rem;
     margin-inline: auto;
     overflow: hidden;
     mask-image: linear-gradient(to right, transparent, currentColor 15%, currentColor 85%, transparent);
@@ -85,19 +89,36 @@ const sequence = [...logos, ...logos];
   .marquee__item {
     display: flex;
     align-items: center;
-    height: 4rem;
+    height: 5rem;
   }
   .marquee__logo {
+    position: relative;
     display: block;
     width: var(--w);
     height: var(--h);
+  }
+  .marquee__logo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     background-color: var(--color-text-muted);
     mask: var(--logo) center / contain no-repeat;
     opacity: 0.75;
-    transition: background-color 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
+    transition: opacity 0.6s var(--ease-out);
   }
-  .marquee__item:hover .marquee__logo {
-    background-color: var(--color-primary);
+  .marquee__color {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out);
+  }
+  .marquee__item:hover .marquee__logo::before {
+    opacity: 0;
+  }
+  .marquee__item:hover .marquee__color {
     opacity: 1;
   }
   @keyframes marquee {
