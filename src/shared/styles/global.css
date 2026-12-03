@@ -1,20 +1,4 @@
-:root {
-  --color-primary: #2f5d34;
-  --color-primary-dark: #1c3a21;
-  --color-bg: #f4f1ea;
-  --color-surface: #e9e4d8;
-  --color-text: #14201a;
-  --color-muted: #5b6559;
-  --color-light: #f4f1ea;
-
-  --font-sans: 'Manrope Variable', system-ui, sans-serif;
-  --font-serif: 'Fraunces Variable', Georgia, serif;
-
-  --space-section: clamp(5rem, 10vw, 9rem);
-  --container-width: 1280px;
-  --radius: 0.5rem;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
+@import './tokens/index.css';
 
 *,
 *::before,
@@ -61,4 +45,14 @@ a {
   .js [data-hero-fade] {
     visibility: visible;
   }
+}
+
+::selection {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
 }

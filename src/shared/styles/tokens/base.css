@@ -1,0 +1,10 @@
+:root {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', Georgia, serif;
+
+  --space-section: clamp(5rem, 10vw, 9rem);
+  --container-width: 1280px;
+  --radius: 0.5rem;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

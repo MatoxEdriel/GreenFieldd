@@ -1,3 +1,9 @@
+## Project rules
+
+- Feature-based architecture: see README.md.
+- Colors: use only semantic tokens `--color-*` from `src/shared/styles/tokens/colors.css`. Never hardcode hex/rgb or use base palette vars (`--forest-*`, `--sand-*`…) in components. Keep the warm, calm, elegant palette.
+- Do not add code comments.
+
 ## Development
 
 When starting the dev server, use background mode:
