@@ -1,0 +1,59 @@
+---
+import type { ServiceIconName } from '../types';
+
+interface Props {
+  name: ServiceIconName;
+}
+const { name } = Astro.props;
+
+const paths: Record<ServiceIconName, string[]> = {
+  interior: [
+    'M38 80 H82',
+    'M42 80 L46 104 H74 L78 80',
+    'M60 80 C60 70 60 56 60 32',
+    'M60 64 C66 52 78 46 88 48 C84 58 72 66 60 64 Z',
+    'M60 64 C70 58 78 52 88 48',
+    'M60 54 C54 42 42 36 32 38 C36 48 48 56 60 54 Z',
+    'M60 54 C50 48 40 41 32 38',
+    'M60 34 C55 27 57 18 63 12 C68 20 66 28 60 34 Z',
+  ],
+  exterior: [
+    'M18 102 H102',
+    'M58 102 V64',
+    'M58 80 L48 70',
+    'M58 74 L68 64',
+    'M40 66 C28 66 24 50 34 44 C32 30 48 22 58 28 C64 18 82 22 82 34 C94 36 96 54 86 60 C82 68 70 68 64 64 C58 70 46 70 40 66 Z',
+    'M78 102 C76 94 82 90 88 93 C92 87 100 89 100 96 C104 97 104 101 102 102',
+  ],
+  asesoria: [
+    'M30 36 H90 C94 36 96 38 96 42 V74 C96 78 94 80 90 80 H56 L42 92 V80 H30 C26 80 24 78 24 74 V42 C24 38 26 36 30 36 Z',
+    'M60 72 V54',
+    'M60 64 C52 64 44 58 43 50 C51 50 59 56 60 64 Z',
+    'M60 58 C62 50 69 44 77 44 C76 52 68 58 60 58 Z',
+  ],
+};
+---
+
+<svg
+  class="service-icon"
+  viewBox="0 0 120 120"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  data-service-icon
+>
+  {paths[name].map((d) => <path d={d} />)}
+</svg>
+
+<style>
+  .service-icon {
+    width: 6rem;
+    height: 6rem;
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+    transition: transform 0.6s var(--ease-out);
+  }
+</style>
