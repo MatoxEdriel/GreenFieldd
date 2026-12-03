@@ -1,65 +1,34 @@
 ---
-import IsoScene from '@shared/components/ui/IsoScene.astro';
-import Button from '@shared/components/ui/Button.astro';
+import IsoIllustration from '@shared/components/ui/IsoIllustration.astro';
 import Container from '@shared/components/ui/Container.astro';
 import { siteConfig } from '@shared/config/site';
 
-const { lat, lng, address, city, postalCode, mapsQuery, references } = siteConfig.location;
-const { email, phone } = siteConfig.contact;
+const { lat, lng, address, city, mapsQuery, references } = siteConfig.location;
+const { email } = siteConfig.contact;
 const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapsQuery)}&z=16&hl=es&output=embed`;
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 ---
 
 <section id="contacto" class="visit">
-  <Container>
-    <header class="visit__header">
+  <Container class="visit__grid">
+    <div class="visit__info">
+      <IsoIllustration name="referencia" size="6.5rem" class="visit__art" />
       <p class="visit__eyebrow" data-reveal>Visítanos</p>
-      <h2 class="visit__title" data-reveal>Te esperamos en el vivero</h2>
-    </header>
-
-    <div class="visit__card" data-reveal>
-      <div class="visit__scene">
-        <IsoScene
-          name="vivero-facso"
-          title={`Ilustración: ${siteConfig.name} frente a la FACSO`}
-        />
+      <h2 class="visit__title" data-reveal>{references[0]}</h2>
+      <p class="visit__address" data-reveal>{address} · {city}</p>
+      <div class="visit__links" data-reveal>
+        <a href={directionsUrl} target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a>
+        <a href={`mailto:${email}`}>Escríbenos <span aria-hidden="true">→</span></a>
       </div>
+    </div>
 
-      <div class="visit__info">
-        <dl class="visit__list">
-          <div>
-            <dt>Dirección</dt>
-            <dd>{address}<br />{postalCode} {city}</dd>
-          </div>
-          <div>
-            <dt>Referencia</dt>
-            {references.map((reference) => <dd>{reference}</dd>)}
-          </div>
-          {phone && (
-            <div>
-              <dt>Teléfono</dt>
-              <dd><a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a></dd>
-            </div>
-          )}
-          <div>
-            <dt>Correo</dt>
-            <dd><a href={`mailto:${email}`}>{email}</a></dd>
-          </div>
-        </dl>
-        <div class="visit__actions">
-          <Button href={directionsUrl}>Cómo llegar</Button>
-          <Button href={`mailto:${email}`} variant="outline">Escríbenos</Button>
-        </div>
-      </div>
-
-      <div class="visit__map">
-        <iframe
-          src={embedUrl}
-          title={`Mapa de ubicación de ${siteConfig.name}`}
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen></iframe>
-      </div>
+    <div class="visit__map" data-reveal>
+      <iframe
+        src={embedUrl}
+        title={`Mapa de ubicación de ${siteConfig.name}`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
     </div>
   </Container>
 </section>
@@ -67,72 +36,54 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
 <style>
   .visit {
     padding-block: var(--space-section);
-    background: var(--color-surface);
+    --iso-fill: var(--color-bg);
   }
-  .visit__header {
-    text-align: center;
-    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  :global(.visit__grid) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .visit :global(.visit__art) {
+    margin: 0 0 1.5rem -0.75rem;
   }
   .visit__eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    font-size: 0.8rem;
-    color: var(--color-text-accent);
+    font-size: 0.75rem;
+    color: var(--color-text-subtle);
     margin: 0 0 0.75rem;
   }
   .visit__title {
-    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    max-width: 14ch;
+    margin: 0 0 1rem;
   }
-  .visit__card {
-    --iso-fill: var(--color-bg-elevated);
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: center;
-    max-width: 68rem;
-    margin-inline: auto;
-    padding: clamp(1.25rem, 3vw, 2.5rem);
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border);
-    border-radius: calc(var(--radius) * 2);
-  }
-  .visit__list {
-    display: grid;
-    gap: 1.25rem;
+  .visit__address {
+    color: var(--color-text-muted);
     margin: 0 0 2rem;
   }
-  .visit__list dt {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: var(--color-text-subtle);
-    margin-bottom: 0.3rem;
-  }
-  .visit__list dd {
-    margin: 0;
-    color: var(--color-text);
-    line-height: 1.5;
-  }
-  .visit__list a {
-    color: var(--color-primary);
-    text-decoration: none;
-  }
-  .visit__list a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .visit__actions {
+  .visit__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 2rem;
+  }
+  .visit__links a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .visit__links a span {
+    display: inline-block;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .visit__links a:hover span {
+    transform: translateX(4px);
   }
   .visit__map {
-    grid-column: 1 / -1;
-    height: clamp(16rem, 28vw, 20rem);
+    aspect-ratio: 4 / 3;
     border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid var(--color-border);
     background: var(--color-surface);
   }
   .visit__map iframe {
@@ -140,14 +91,14 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
     width: 100%;
     height: 100%;
     border: 0;
-    filter: grayscale(0.6) sepia(0.15);
+    filter: grayscale(0.7) sepia(0.12);
     transition: filter 0.5s var(--ease-out);
   }
   .visit__map:hover iframe {
     filter: none;
   }
   @media (max-width: 860px) {
-    .visit__card {
+    :global(.visit__grid) {
       grid-template-columns: 1fr;
     }
   }
