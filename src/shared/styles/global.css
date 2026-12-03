@@ -1,0 +1,42 @@
+:root {
+  /* Design tokens */
+  --color-primary: #2f7d32;
+  --color-primary-dark: #1b5e20;
+  --color-bg: #ffffff;
+  --color-surface: #f4f8f4;
+  --color-text: #1a1a1a;
+  --color-muted: #5f6b5f;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --space-section: clamp(4rem, 8vw, 7rem);
+  --container-width: 1200px;
+  --radius: 0.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}

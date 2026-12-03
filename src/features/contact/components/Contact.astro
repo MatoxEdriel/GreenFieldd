@@ -1,0 +1,17 @@
+---
+import Section from '@shared/components/ui/Section.astro';
+import Button from '@shared/components/ui/Button.astro';
+import { siteConfig } from '@shared/config/site';
+---
+
+<Section id="contacto" title="Contacto">
+  <p class="contact__text">¿Tienes preguntas? Escríbenos y te responderemos pronto.</p>
+  <Button href={`mailto:${siteConfig.contact.email}`}>Enviar correo</Button>
+</Section>
+
+<style>
+  .contact__text {
+    color: var(--color-muted);
+    margin: 0 0 1.5rem;
+  }
+</style>

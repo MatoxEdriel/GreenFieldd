@@ -1,0 +1,40 @@
+---
+import Container from '@shared/components/ui/Container.astro';
+import Button from '@shared/components/ui/Button.astro';
+---
+
+<section id="inicio" class="hero">
+  <Container>
+    <h1 class="hero__title">Bienvenido a Campoverde</h1>
+    <p class="hero__subtitle">Texto de presentación de la propuesta de valor.</p>
+    <div class="hero__actions">
+      <Button href="#contacto">Contáctanos</Button>
+      <Button href="#servicios" variant="outline">Ver servicios</Button>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(5rem, 12vw, 9rem);
+    background: linear-gradient(135deg, var(--color-surface), #fff);
+    text-align: center;
+  }
+  .hero__title {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    margin: 0 0 1rem;
+    color: var(--color-primary-dark);
+  }
+  .hero__subtitle {
+    font-size: 1.2rem;
+    color: var(--color-muted);
+    margin: 0 auto 2rem;
+    max-width: 40rem;
+  }
+  .hero__actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>

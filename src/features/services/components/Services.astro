@@ -1,0 +1,19 @@
+---
+import Section from '@shared/components/ui/Section.astro';
+import ServiceCard from './ServiceCard.astro';
+import { services } from '../data/services';
+---
+
+<Section id="servicios" title="Servicios" variant="surface">
+  <div class="services__grid">
+    {services.map((service) => <ServiceCard service={service} />)}
+  </div>
+</Section>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+</style>

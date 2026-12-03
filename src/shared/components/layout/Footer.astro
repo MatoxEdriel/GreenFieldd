@@ -1,0 +1,22 @@
+---
+import Container from '@shared/components/ui/Container.astro';
+import { siteConfig } from '@shared/config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <Container>
+    <p>© {year} {siteConfig.name}. Todos los derechos reservados.</p>
+  </Container>
+</footer>
+
+<style>
+  .footer {
+    padding-block: 2rem;
+    background: var(--color-primary-dark);
+    color: #fff;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import type { Service } from '../types';
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+---
+
+<article class="card">
+  <h3 class="card__title">{service.title}</h3>
+  <p class="card__text">{service.description}</p>
+</article>
+
+<style>
+  .card {
+    padding: 1.75rem;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.06);
+  }
+  .card__title {
+    margin: 0 0 0.5rem;
+    color: var(--color-primary-dark);
+  }
+  .card__text {
+    margin: 0;
+    color: var(--color-muted);
+  }
+</style>
