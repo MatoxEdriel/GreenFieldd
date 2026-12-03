@@ -5,19 +5,26 @@ import Container from '@shared/components/ui/Container.astro';
 import { siteConfig } from '@shared/config/site';
 
 const { lat, lng, city, mapsUrl } = siteConfig.location;
+const embedUrl = `https://www.google.com/maps?q=${lat},${lng}&z=17&hl=es&output=embed`;
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 ---
 
 <section id="ubicacion" class="location">
   <Container class="location__inner">
-    <a href={mapsUrl} class="location__art" aria-label={`Ver ${siteConfig.name} en Google Maps`} target="_blank" rel="noopener">
-      <IsoIllustration name="ubicacion" size="clamp(9rem, 18vw, 12rem)" />
-    </a>
+    <IsoIllustration name="ubicacion" size="clamp(7rem, 14vw, 9.5rem)" class="location__art" />
     <p class="location__eyebrow" data-reveal>Dónde encontrarnos</p>
     <h2 class="location__title" data-reveal>{city}</h2>
     <div class="location__actions" data-reveal>
       <Button href={directionsUrl}>Cómo llegar</Button>
       <Button href={mapsUrl} variant="outline">Ver en Google Maps</Button>
+    </div>
+    <div class="location__map" data-reveal>
+      <iframe
+        src={embedUrl}
+        title={`Mapa de ubicación de ${siteConfig.name}`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
     </div>
   </Container>
 </section>
@@ -26,20 +33,15 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
   .location {
     padding-block: var(--space-section);
     text-align: center;
+    --iso-fill: var(--color-bg);
   }
   :global(.location__inner) {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  .location__art {
-    display: block;
-    margin-bottom: 2rem;
-    transition: transform 0.9s var(--ease-out);
-    --iso-fill: var(--color-bg);
-  }
-  .location__art:hover {
-    transform: translateY(-6px);
+  .location :global(.location__art) {
+    margin-bottom: 1.75rem;
   }
   .location__eyebrow {
     text-transform: uppercase;
@@ -50,12 +52,38 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat}
   }
   .location__title {
     font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-    margin: 0 0 2.25rem;
+    margin: 0 0 2rem;
   }
   .location__actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .location__map {
+    width: 100%;
+    max-width: 64rem;
+    aspect-ratio: 16 / 7;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .location__map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(0.85) sepia(0.2) contrast(0.95);
+    transition: filter 0.5s var(--ease-out);
+  }
+  .location__map:hover iframe {
+    filter: none;
+  }
+  @media (max-width: 640px) {
+    .location__map {
+      aspect-ratio: 4 / 5;
+    }
   }
 </style>

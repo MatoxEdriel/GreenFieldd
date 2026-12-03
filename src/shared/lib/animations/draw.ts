@@ -6,8 +6,8 @@ export function initIsoDraw(): void {
   gsap.utils.toArray<SVGSVGElement>('[data-iso-draw]').forEach((svg) => {
     gsap.from(svg.querySelectorAll('path'), {
       drawSVG: 0,
-      duration: 2.6,
-      stagger: 0.1,
+      duration: 1.4,
+      stagger: 0.05,
       ease: 'sine.inOut',
       scrollTrigger: { trigger: svg, start: 'top 85%' },
     });

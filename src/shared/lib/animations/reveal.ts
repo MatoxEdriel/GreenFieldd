@@ -14,6 +14,6 @@ export function initReveals(): void {
     start: 'top 88%',
     once: true,
     onEnter: (batch) =>
-      gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.5, stagger: 0.15, ease: 'power2.out' }),
+      gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power2.out' }),
   });
 }

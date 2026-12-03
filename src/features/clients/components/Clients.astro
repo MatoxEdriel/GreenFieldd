@@ -73,7 +73,7 @@ const sequence = [...logos, ...logos];
   .marquee__track {
     display: flex;
     width: max-content;
-    animation: marquee 50s linear infinite;
+    animation: marquee 32s linear infinite;
   }
   .marquee:hover .marquee__track {
     animation-play-state: paused;
@@ -104,7 +104,7 @@ const sequence = [...logos, ...logos];
     background-color: var(--color-text-muted);
     mask: var(--logo) center / contain no-repeat;
     opacity: 0.75;
-    transition: opacity 0.6s var(--ease-out);
+    transition: opacity 0.4s var(--ease-out);
   }
   .marquee__color {
     position: absolute;
@@ -113,7 +113,7 @@ const sequence = [...logos, ...logos];
     height: 100%;
     object-fit: contain;
     opacity: 0;
-    transition: opacity 0.6s var(--ease-out);
+    transition: opacity 0.4s var(--ease-out);
   }
   .marquee__item:hover .marquee__logo::before {
     opacity: 0;
