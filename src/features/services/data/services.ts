@@ -1,7 +1,19 @@
 import type { Service } from '../types';
 
 export const services: Service[] = [
-  { id: 'servicio-1', title: 'Servicio 1', description: 'Descripción del servicio 1.' },
-  { id: 'servicio-2', title: 'Servicio 2', description: 'Descripción del servicio 2.' },
-  { id: 'servicio-3', title: 'Servicio 3', description: 'Descripción del servicio 3.' },
+  {
+    id: 'plantas-interior',
+    title: 'Plantas de interior',
+    description: 'Especies que se adaptan a la luz y el espacio de tu hogar u oficina.',
+  },
+  {
+    id: 'plantas-exterior',
+    title: 'Plantas de exterior y jardín',
+    description: 'Ornamentales, frutales y arbustos cultivados para crecer fuertes.',
+  },
+  {
+    id: 'asesoria',
+    title: 'Asesoría',
+    description: 'Te ayudamos a elegir y cuidar cada planta según tu espacio.',
+  },
 ];

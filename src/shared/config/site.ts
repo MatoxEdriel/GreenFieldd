@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: 'Campoverde',
-  description: 'Landing page de Campoverde.',
+  name: 'Vivero Campoverde',
+  description: 'Vivero Campoverde: plantas cultivadas con cuidado para tu hogar y tu jardín.',
   lang: 'es',
   nav: [
     { label: 'Inicio', href: '#inicio' },
