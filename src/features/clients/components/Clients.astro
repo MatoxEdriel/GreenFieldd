@@ -1,38 +1,75 @@
 ---
-import { Image } from 'astro:assets';
-import Section from '@shared/components/ui/Section.astro';
+import { getImage } from 'astro:assets';
+import Container from '@shared/components/ui/Container.astro';
 import { clients } from '../data/clients';
+
+const AREA = 11;
+
+const logos = await Promise.all(
+  clients.map(async (client) => {
+    const image = await getImage({ src: client.logo, format: 'webp', height: 160 });
+    const ratio = client.logo.width / client.logo.height;
+    return {
+      name: client.name,
+      src: image.src,
+      width: Math.sqrt(AREA * ratio),
+      height: Math.sqrt(AREA / ratio),
+    };
+  }),
+);
+
+const sequence = [...logos, ...logos];
 ---
 
-<Section id="clientes" title="Empresas que confían en nosotros">
-  <div class="marquee" data-reveal>
-    <div class="marquee__track">
-      {[0, 1].map((copy) => (
-        <ul class="marquee__list" aria-hidden={copy === 1 ? 'true' : undefined}>
-          {clients.map((client) => (
-            <li class="marquee__item">
-              {client.logo ? (
-                <Image src={client.logo} alt={client.name} height={48} class="marquee__logo" />
-              ) : (
-                <span class="marquee__name">{client.name}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      ))}
+<section id="clientes" class="clients">
+  <Container>
+    <p class="clients__title" data-reveal>Empresas que confían en nosotros</p>
+    <div class="marquee" data-reveal>
+      <div class="marquee__track">
+        {[0, 1].map((copy) => (
+          <ul class="marquee__list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {sequence.map((logo, index) => (
+              <li
+                class="marquee__item"
+                aria-hidden={index >= logos.length ? 'true' : undefined}
+              >
+                <span
+                  class="marquee__logo"
+                  role="img"
+                  aria-label={logo.name}
+                  style={`--logo: url(${logo.src}); --w: ${logo.width.toFixed(2)}rem; --h: ${logo.height.toFixed(2)}rem;`}
+                />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
-  </div>
-</Section>
+  </Container>
+</section>
 
 <style>
+  .clients {
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    text-align: center;
+  }
+  .clients__title {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+    margin: 0 0 2.75rem;
+  }
   .marquee {
+    max-width: 52rem;
+    margin-inline: auto;
     overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, currentColor 12%, currentColor 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, currentColor 15%, currentColor 85%, transparent);
   }
   .marquee__track {
     display: flex;
     width: max-content;
-    animation: marquee 45s linear infinite;
+    animation: marquee 50s linear infinite;
   }
   .marquee:hover .marquee__track {
     animation-play-state: paused;
@@ -40,43 +77,27 @@ import { clients } from '../data/clients';
   .marquee__list {
     display: flex;
     align-items: center;
-    gap: clamp(3rem, 6vw, 5.5rem);
-    padding: 0 clamp(3rem, 6vw, 5.5rem) 0 0;
+    gap: clamp(3rem, 7vw, 5rem);
+    padding: 0 clamp(3rem, 7vw, 5rem) 0 0;
     margin: 0;
     list-style: none;
   }
   .marquee__item {
     display: flex;
     align-items: center;
-    gap: clamp(3rem, 6vw, 5.5rem);
-    white-space: nowrap;
-  }
-  .marquee__item::after {
-    content: '';
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 50%;
-    background: var(--color-accent);
-    opacity: 0.6;
-  }
-  .marquee__name {
-    font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-    color: var(--color-text-muted);
-    transition: color 0.5s var(--ease-out);
-  }
-  .marquee__item:hover .marquee__name {
-    color: var(--color-primary);
+    height: 4rem;
   }
   .marquee__logo {
-    height: 3rem;
-    width: auto;
-    filter: grayscale(1);
-    opacity: 0.7;
-    transition: filter 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
+    display: block;
+    width: var(--w);
+    height: var(--h);
+    background-color: var(--color-text-muted);
+    mask: var(--logo) center / contain no-repeat;
+    opacity: 0.75;
+    transition: background-color 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
   }
   .marquee__item:hover .marquee__logo {
-    filter: none;
+    background-color: var(--color-primary);
     opacity: 1;
   }
   @keyframes marquee {
@@ -91,6 +112,7 @@ import { clients } from '../data/clients';
     .marquee__track {
       animation: none;
       width: auto;
+      justify-content: center;
     }
     .marquee__list {
       flex-wrap: wrap;
@@ -98,7 +120,8 @@ import { clients } from '../data/clients';
       padding: 0;
       row-gap: 1.5rem;
     }
-    .marquee__list[aria-hidden] {
+    .marquee__list[aria-hidden],
+    .marquee__item[aria-hidden] {
       display: none;
     }
   }
