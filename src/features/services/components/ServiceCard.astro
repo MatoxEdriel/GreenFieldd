@@ -1,6 +1,6 @@
 ---
+import IsoIllustration from '@shared/components/ui/IsoIllustration.astro';
 import type { Service } from '../types';
-import ServiceIcon from './ServiceIcon.astro';
 
 interface Props {
   service: Service;
@@ -8,8 +8,8 @@ interface Props {
 const { service } = Astro.props;
 ---
 
-<article class="card" data-reveal data-service-card>
-  <ServiceIcon name={service.icon} />
+<article class="card" data-reveal>
+  <IsoIllustration name={service.icon} class="card__icon" />
   <h3 class="card__title">{service.title}</h3>
   <p class="card__text">{service.description}</p>
 </article>
@@ -21,7 +21,11 @@ const { service } = Astro.props;
     border-radius: var(--radius);
     border: 1px solid var(--color-border);
   }
-  .card:hover :global(.service-icon) {
+  .card :global(.card__icon) {
+    margin-bottom: 1.5rem;
+    transition: transform 0.9s var(--ease-out);
+  }
+  .card:hover :global(.card__icon) {
     transform: translateY(-4px);
   }
   .card__title {

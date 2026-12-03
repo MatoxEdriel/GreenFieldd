@@ -1,0 +1,36 @@
+---
+import { isoIllustrations, type IsoIllustrationName } from '@shared/illustrations/iso';
+
+interface Props {
+  name: IsoIllustrationName;
+  size?: string;
+  class?: string;
+}
+const { name, size = '7.5rem', class: className } = Astro.props;
+---
+
+<svg
+  class:list={['iso', className]}
+  viewBox="-60 -81 120 120"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  style={`--iso-size: ${size}`}
+  data-iso-draw
+>
+  {isoIllustrations[name].map(({ d, fill }) => <path d={d} class:list={[fill && 'is-filled']} />)}
+</svg>
+
+<style>
+  .iso {
+    width: var(--iso-size);
+    height: var(--iso-size);
+    color: var(--color-primary);
+    fill: none;
+  }
+  .is-filled {
+    fill: var(--iso-fill, var(--color-bg-elevated));
+  }
+</style>

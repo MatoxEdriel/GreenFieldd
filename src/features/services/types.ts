@@ -1,8 +1,8 @@
-export type ServiceIconName = 'interior' | 'exterior' | 'asesoria';
+import type { IsoIllustrationName } from '@shared/illustrations/iso';
 
 export interface Service {
   id: string;
   title: string;
   description: string;
-  icon: ServiceIconName;
+  icon: IsoIllustrationName;
 }

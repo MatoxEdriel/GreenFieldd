@@ -37,6 +37,7 @@ src/
 │   │   ├── ui/         # Button, Container, Section...
 │   │   └── layout/     # Header, Footer
 │   ├── config/         # site.ts (nombre, nav, contacto)
+│   ├── illustrations/  # Arte isométrico compartido (iso.ts)
 │   ├── styles/         # global.css + tokens/ (colors, base)
 │   ├── types/
 │   └── utils/
