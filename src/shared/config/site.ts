@@ -4,17 +4,19 @@ export const siteConfig = {
   lang: 'es',
   nav: [
     { label: 'Inicio', href: '#inicio' },
-    { label: 'Nosotros', href: '#nosotros' },
     { label: 'Servicios', href: '#servicios' },
-    { label: 'Ubicación', href: '#ubicacion' },
-    { label: 'Contacto', href: '#contacto' },
+    { label: 'Nosotros', href: '#nosotros' },
+    { label: 'Visítanos', href: '#contacto' },
   ],
   contact: {
     email: 'contacto@example.com',
-    phone: '',
+    phone: '' as string,
   },
   location: {
+    address: 'Mz. 1 Villa 1, Coop. Quisquis',
     city: 'Guayaquil, Ecuador',
+    postalCode: '090507',
+    mapsQuery: 'Vivero Campoverde Campoverde Sixto Ivan',
     lat: -2.1613101,
     lng: -79.9193013,
     mapsUrl:
