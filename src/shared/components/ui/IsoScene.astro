@@ -1,0 +1,72 @@
+---
+import { isoScenes, type IsoSceneName } from '@shared/illustrations/iso-scenes';
+
+interface Props {
+  name: IsoSceneName;
+  title: string;
+  class?: string;
+}
+const { name, title, class: className } = Astro.props;
+const scene = isoScenes[name];
+const CHAR = 2.55;
+const PAD = 4;
+---
+
+<svg
+  class:list={['scene', className]}
+  viewBox={scene.viewBox}
+  role="img"
+  aria-label={title}
+  data-iso-draw
+>
+  <g
+    stroke="currentColor"
+    stroke-width="0.9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    {scene.paths.map(({ d, fill }) => <path d={d} class:list={[fill && 'is-filled']} />)}
+  </g>
+  {scene.labels.map((label) => {
+    const width = label.text.length * CHAR + PAD * 2;
+    return (
+      <g class:list={['scene__label', label.accent && 'scene__label--accent']} data-iso-label>
+        <rect x={label.x - width / 2} y={label.y - 4.4} width={width} height={8.8} rx={4.4} />
+        <text x={label.x} y={label.y + 1.5} text-anchor="middle">{label.text}</text>
+      </g>
+    );
+  })}
+</svg>
+
+<style>
+  .scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--color-primary);
+    fill: none;
+    overflow: visible;
+  }
+  .is-filled {
+    fill: var(--iso-fill, var(--color-bg-elevated));
+  }
+  .scene__label rect {
+    fill: var(--iso-fill, var(--color-bg-elevated));
+    stroke: var(--color-border-strong);
+    stroke-width: 0.5;
+  }
+  .scene__label text {
+    font-family: var(--font-sans);
+    font-size: 4.2px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    fill: var(--color-text-muted);
+  }
+  .scene__label--accent rect {
+    fill: var(--color-primary);
+    stroke: none;
+  }
+  .scene__label--accent text {
+    fill: var(--color-text-inverse);
+  }
+</style>
