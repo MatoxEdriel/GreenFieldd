@@ -1,0 +1,35 @@
+---
+import Container from '@shared/components/ui/Container.astro';
+---
+
+<section class="manifesto" data-manifesto>
+  <Container>
+    <p class="manifesto__text" data-manifesto-text>
+      Creemos que lo mejor nace despacio: de la tierra cuidada, del trabajo honesto
+      y de las personas que todavía miran al cielo antes de sembrar.
+    </p>
+  </Container>
+</section>
+
+<script>
+  import { initManifestoAnimations } from '../manifesto.animations';
+
+  const root = document.querySelector<HTMLElement>('[data-manifesto]');
+  if (root) initManifestoAnimations(root);
+</script>
+
+<style>
+  .manifesto {
+    padding-block: var(--space-section);
+    background: var(--color-primary-dark);
+    color: var(--color-light);
+  }
+  .manifesto__text {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 22ch;
+  }
+</style>

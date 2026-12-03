@@ -1,7 +1,7 @@
 ---
 interface Props {
   href: string;
-  variant?: 'primary' | 'outline';
+  variant?: 'primary' | 'outline' | 'light';
 }
 const { href, variant = 'primary' } = Astro.props;
 ---
@@ -13,25 +13,34 @@ const { href, variant = 'primary' } = Astro.props;
 <style>
   .btn {
     display: inline-block;
-    padding: 0.8rem 1.6rem;
-    border-radius: var(--radius);
+    padding: 0.95rem 1.9rem;
+    border-radius: 999px;
     font-weight: 600;
+    font-size: 0.95rem;
     text-decoration: none;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out);
   }
   .btn--primary {
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-light);
   }
   .btn--primary:hover {
     background: var(--color-primary-dark);
   }
   .btn--outline {
-    border: 2px solid var(--color-primary);
+    border: 1px solid currentColor;
     color: var(--color-primary);
   }
   .btn--outline:hover {
     background: var(--color-primary);
+    color: var(--color-light);
+  }
+  .btn--light {
+    border: 1px solid rgb(255 255 255 / 0.6);
     color: #fff;
+  }
+  .btn--light:hover {
+    background: #fff;
+    color: var(--color-text);
   }
 </style>

@@ -1,40 +1,96 @@
 ---
+import { Picture } from 'astro:assets';
 import Container from '@shared/components/ui/Container.astro';
 import Button from '@shared/components/ui/Button.astro';
+import heroImage from '@assets/images/hero-campo.jpg';
 ---
 
-<section id="inicio" class="hero">
-  <Container>
-    <h1 class="hero__title">Bienvenido a Campoverde</h1>
-    <p class="hero__subtitle">Texto de presentación de la propuesta de valor.</p>
-    <div class="hero__actions">
-      <Button href="#contacto">Contáctanos</Button>
-      <Button href="#servicios" variant="outline">Ver servicios</Button>
+<section id="inicio" class="hero" data-hero>
+  <div class="hero__media" data-hero-media>
+    <Picture
+      src={heroImage}
+      formats={['avif', 'webp']}
+      widths={[768, 1280, 1920, 2560, 3000]}
+      sizes="100vw"
+      quality={80}
+      alt="Colinas verdes bajo un cielo nublado"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="hero__overlay"></div>
+
+  <Container class="hero__content">
+    <div data-hero-content>
+      <p class="hero__eyebrow" data-hero-fade>Campoverde — Desde la tierra</p>
+      <h1 class="hero__title" data-hero-title>Donde el campo se vuelve experiencia</h1>
+      <p class="hero__subtitle" data-hero-fade>
+        Texto de presentación de la propuesta de valor. Breve, claro y con intención.
+      </p>
+      <div class="hero__actions" data-hero-fade>
+        <Button href="#contacto">Contáctanos</Button>
+        <Button href="#servicios" variant="light">Ver servicios</Button>
+      </div>
     </div>
   </Container>
 </section>
 
+<script>
+  import { initHeroAnimations } from '../hero.animations';
+
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) initHeroAnimations(root);
+</script>
+
 <style>
   .hero {
-    padding-block: clamp(5rem, 12vw, 9rem);
-    background: linear-gradient(135deg, var(--color-surface), #fff);
-    text-align: center;
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: #fff;
+  }
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  .hero__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(10 20 12 / 0.75) 0%, rgb(10 20 12 / 0.15) 55%, transparent);
+  }
+  :global(.hero__content) {
+    position: relative;
+    padding-block: 0 clamp(4rem, 10vh, 7rem);
+  }
+  .hero__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    margin: 0 0 1.5rem;
+    opacity: 0.85;
   }
   .hero__title {
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
-    margin: 0 0 1rem;
-    color: var(--color-primary-dark);
+    font-size: clamp(3rem, 9vw, 8.5rem);
+    max-width: 14ch;
+    margin: 0 0 2rem;
   }
   .hero__subtitle {
-    font-size: 1.2rem;
-    color: var(--color-muted);
-    margin: 0 auto 2rem;
-    max-width: 40rem;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    max-width: 36rem;
+    margin: 0 0 2.5rem;
+    opacity: 0.9;
   }
   .hero__actions {
     display: flex;
     gap: 1rem;
-    justify-content: center;
     flex-wrap: wrap;
   }
 </style>
