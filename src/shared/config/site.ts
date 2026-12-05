@@ -40,6 +40,9 @@ export const siteConfig = {
     profileUrl: 'https://www.google.com/maps?cid=6593165375427635133',
     shareUrl: 'https://share.google/cBrhZ07doAqjp9RoP',
   },
+  verification: {
+    google: 'KNdaW30zOObGF7DNILiVHEoIkslVB8T63BS_dGWQOys',
+  },
   sameAs: [] as string[],
   shop: {
     url: 'https://tienda.example.com',

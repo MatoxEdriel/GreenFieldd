@@ -96,7 +96,7 @@ Todos los datos salen de `src/shared/config/site.ts`: al cambiar un dato ahí se
 - [ ] Dar de alta la web en Google Search Console y Bing Webmaster Tools, y enviar el sitemap.
 - [ ] Añadir las redes sociales a `sameAs` en `site.ts` (la ficha de Google ya está).
 - [ ] Mostrar las estrellas y reseñas de Google en la web.
-- [ ] Poner la etiqueta de verificación de Search Console en la web cuando llegue.
+- [x] ~~Poner la etiqueta de verificación de Search Console en la web~~ → hecho (`siteConfig.verification.google`).
 - [ ] Pregunta frecuente de stock: "¿Cómo sé si tienen la planta que busco?" → pedir fotos por WhatsApp antes de venir (lo piden dos reseñas).
 - [ ] Preguntas frecuentes de métodos de pago y de plantas (poca luz, clima de Guayaquil).
 - [ ] Fotos reales en la web con texto alternativo descriptivo.
