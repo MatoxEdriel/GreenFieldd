@@ -2,6 +2,7 @@ export const siteConfig = {
   name: 'Vivero Campoverde',
   description: 'Vivero Campoverde: plantas cultivadas con cuidado para tu hogar y tu jardín.',
   lang: 'es',
+  themeColor: '#f4f1ea',
   nav: [
     { label: 'Inicio', href: '#inicio' },
     { label: 'Servicios', href: '#servicios' },

@@ -1,11 +1,14 @@
 ---
 import Container from '@shared/components/ui/Container.astro';
+import Logo from '@shared/components/brand/Logo.astro';
 import { siteConfig } from '@shared/config/site';
 ---
 
 <header class="header">
   <Container class="header__inner">
-    <a href="#inicio" class="header__logo">{siteConfig.name}</a>
+    <a href="#inicio" class="header__logo">
+      <Logo variant="mono" label={siteConfig.name} />
+    </a>
     <nav aria-label="Principal">
       <ul class="header__nav">
         {siteConfig.nav.map((item) => (
@@ -31,9 +34,8 @@ import { siteConfig } from '@shared/config/site';
     min-height: 5rem;
   }
   .header__logo {
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
-    text-decoration: none;
+    display: block;
+    height: clamp(2.75rem, 4vw, 3.25rem);
   }
   .header__nav {
     display: flex;

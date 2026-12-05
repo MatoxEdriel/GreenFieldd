@@ -1,5 +1,6 @@
 ---
 import Container from '@shared/components/ui/Container.astro';
+import Logo from '@shared/components/brand/Logo.astro';
 import { siteConfig } from '@shared/config/site';
 import { directionsUrl } from '@shared/utils/maps';
 
@@ -12,7 +13,9 @@ const { email, phone } = siteConfig.contact;
   <Container>
     <div class="footer__top">
       <div class="footer__brand">
-        <a href="#inicio" class="footer__logo">{siteConfig.name}</a>
+        <a href="#inicio" class="footer__logo">
+          <Logo variant="inverse" label={siteConfig.name} />
+        </a>
         <p class="footer__tagline">Plantas cultivadas con paciencia.</p>
       </div>
 
@@ -49,12 +52,12 @@ const { email, phone } = siteConfig.contact;
     border-bottom: 1px solid var(--color-border-inverse);
   }
   .footer__logo {
-    font-family: var(--font-serif);
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
-    text-decoration: none;
+    display: block;
+    width: fit-content;
+    height: clamp(3.5rem, 6vw, 4.5rem);
   }
   .footer__tagline {
-    margin: 0.5rem 0 0;
+    margin: 1rem 0 0;
     opacity: 0.65;
   }
   .footer__list {

@@ -1,0 +1,125 @@
+---
+import { logoLockup, logoSymbol, logoSymbolSmall } from './logo.data';
+
+interface Props {
+  variant?: 'color' | 'inverse' | 'mono';
+  layout?: 'horizontal' | 'symbol';
+  compact?: boolean;
+  label?: string;
+  class?: string;
+}
+
+const {
+  variant = 'color',
+  layout = 'horizontal',
+  compact = false,
+  label = 'Vivero Campoverde',
+  class: className,
+} = Astro.props;
+
+type Layer = { role: string; d?: string; circle?: { cx: number; cy: number; r: number } };
+
+const symbol = compact ? logoSymbolSmall : logoSymbol;
+const hillRoles = compact ? ['mid', 'near'] : ['far', 'mid', 'near'];
+const layers: Layer[] = [
+  { role: 'sun', circle: symbol.sun },
+  ...symbol.hills.map((d, i) => ({ role: `hill-${hillRoles[i]}`, d })),
+];
+
+const isLockup = layout === 'horizontal';
+const width = isLockup ? logoLockup.width : 256;
+const height = isLockup ? logoLockup.height : 256;
+const isMono = variant === 'mono';
+const uid = `logo-${Math.random().toString(36).slice(2, 9)}`;
+const gap = compact ? 18 : 14;
+---
+
+<svg
+  class:list={['logo', `logo--${variant}`, className]}
+  viewBox={`0 0 ${width} ${height}`}
+  role="img"
+  aria-label={label}
+>
+  {isMono && (
+    <defs>
+      {layers.slice(0, -1).map((_, i) => (
+        <mask id={`${uid}-${i}`} maskUnits="userSpaceOnUse" x="-64" y="-64" width={width + 128} height={height + 128}>
+          <rect x="-64" y="-64" width={width + 128} height={height + 128} fill="white" />
+          <g fill="black" stroke="black" stroke-width={gap} stroke-linejoin="round">
+            {layers.slice(i + 1).map((above) =>
+              above.circle ? (
+                <circle cx={above.circle.cx} cy={above.circle.cy} r={above.circle.r} />
+              ) : (
+                <path d={above.d} />
+              ),
+            )}
+          </g>
+        </mask>
+      ))}
+    </defs>
+  )}
+  <g transform={isLockup ? `translate(${logoLockup.symbolOffsetX} 0)` : undefined}>
+    {layers.map((layer, i) => (
+      <g
+        class={`logo__${layer.role}`}
+        mask={isMono && i < layers.length - 1 ? `url(#${uid}-${i})` : undefined}
+      >
+        {layer.circle ? (
+          <circle cx={layer.circle.cx} cy={layer.circle.cy} r={layer.circle.r} />
+        ) : (
+          <path d={layer.d} />
+        )}
+      </g>
+    ))}
+  </g>
+  {isLockup && (
+    <g class="logo__text">
+      <path d={logoLockup.caps} />
+      <path d={logoLockup.name} />
+    </g>
+  )}
+</svg>
+
+<style>
+  .logo {
+    display: block;
+    width: auto;
+    height: 100%;
+  }
+  .logo--color {
+    --logo-sun: var(--color-logo-sun);
+    --logo-hill-far: var(--color-logo-hill-far);
+    --logo-hill-mid: var(--color-logo-hill-mid);
+    --logo-hill-near: var(--color-logo-hill-near);
+    --logo-text: var(--color-logo-text);
+  }
+  .logo--inverse {
+    --logo-sun: var(--color-logo-inverse-sun);
+    --logo-hill-far: var(--color-logo-inverse-hill-far);
+    --logo-hill-mid: var(--color-logo-inverse-hill-mid);
+    --logo-hill-near: var(--color-logo-inverse-hill-near);
+    --logo-text: var(--color-logo-inverse-text);
+  }
+  .logo--mono {
+    --logo-sun: currentColor;
+    --logo-hill-far: currentColor;
+    --logo-hill-mid: currentColor;
+    --logo-hill-near: currentColor;
+    --logo-text: currentColor;
+  }
+  .logo__sun {
+    fill: var(--logo-sun);
+  }
+  .logo__hill-far {
+    fill: var(--logo-hill-far);
+  }
+  .logo__hill-mid {
+    fill: var(--logo-hill-mid);
+  }
+  .logo__hill-near {
+    fill: var(--logo-hill-near);
+  }
+  .logo__text {
+    fill: var(--logo-text);
+  }
+</style>

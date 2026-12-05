@@ -37,6 +37,7 @@ src/
 │   └── contact/       # WhatsApp con tema prellenado
 ├── shared/             # Código compartido entre features
 │   ├── components/
+│   │   ├── brand/      # Logo (SVG en línea, variantes color/inverse/mono)
 │   │   ├── ui/         # Button, Container, Section...
 │   │   └── layout/     # Header, Footer
 │   ├── config/         # site.ts (nombre, nav, contacto)
@@ -109,3 +110,12 @@ Ejemplo:
 ### Alias de importación
 
 `@/*`, `@features/*`, `@shared/*`, `@layouts/*`, `@assets/*` (ver `tsconfig.json`).
+
+## Diseño
+
+`design/logo/` guarda la identidad visual:
+
+- `final/`: logo en todas sus versiones (SVG), iconos web en `final/export/`, maquetas y `GUIA-DE-USO.md`.
+- `exploracion/`: rondas de conceptos descartados, como referencia.
+
+En la web el logo se usa con `<Logo />` (`src/shared/components/brand/`), que toma los colores de los tokens `--color-logo-*`.

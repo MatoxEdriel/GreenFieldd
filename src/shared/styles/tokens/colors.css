@@ -82,6 +82,17 @@
   --color-overlay: var(--forest-950);
   --color-on-media: var(--white);
 
+  --color-logo-sun: var(--wheat-500);
+  --color-logo-hill-far: var(--forest-300);
+  --color-logo-hill-mid: var(--forest-500);
+  --color-logo-hill-near: var(--forest-800);
+  --color-logo-text: var(--forest-800);
+  --color-logo-inverse-sun: var(--wheat-300);
+  --color-logo-inverse-hill-far: var(--forest-500);
+  --color-logo-inverse-hill-mid: var(--forest-300);
+  --color-logo-inverse-hill-near: var(--sand-100);
+  --color-logo-inverse-text: var(--sand-100);
+
   --color-success: var(--forest-500);
   --color-warning: var(--wheat-700);
   --color-error: var(--clay-700);
