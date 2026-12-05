@@ -51,6 +51,7 @@ Todos los datos salen de `src/shared/config/site.ts`: al cambiar un dato ahí se
 
 - [x] ~~Poner la web en la ficha~~ → hecho (5-dic-2026).
 - [ ] **Google Search Console:** *search.google.com/search-console* → *Add property* → *URL prefix* → `https://viverocampoverde.netlify.app` → método *HTML tag* → pasar la etiqueta `<meta name="google-site-verification" ...>` para ponerla en la web → verificar → *Sitemaps* → enviar `sitemap-index.xml`.
+- [ ] **Solicitar indexación (reintentar):** el 5-dic-2026 Search Console dio "Cuota superada". Al día siguiente: *Inspección de URLs* → `https://viverocampoverde.netlify.app/` → *Solicitar indexación*. Comprobar también que en *Sitemaps* aparece `sitemap-index.xml` con estado *Correcto*.
 - [ ] **Bing Webmaster Tools** (*bing.com/webmasters*): importar la web desde Search Console (después de verificarla en Google). ChatGPT busca con Bing.
 - [x] ~~Verificar Google Business Profile~~ → ya verificada: 4,5 ★, 12 reseñas, 399 interacciones.
 - [x] ~~Completar la ficha~~ → subido (5-dic-2026): categorías, descripción, horario, zonas, contacto.
