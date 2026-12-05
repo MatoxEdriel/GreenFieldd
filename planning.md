@@ -49,7 +49,9 @@ Todos los datos salen de `src/shared/config/site.ts`: al cambiar un dato ahí se
 
 ### Google (GEO)
 
-- [ ] **Poner la web en la ficha:** *Edit profile → Contact → Website* → `https://viverocampoverde.netlify.app`.
+- [x] ~~Poner la web en la ficha~~ → hecho (5-dic-2026).
+- [ ] **Google Search Console:** *search.google.com/search-console* → *Add property* → *URL prefix* → `https://viverocampoverde.netlify.app` → método *HTML tag* → pasar la etiqueta `<meta name="google-site-verification" ...>` para ponerla en la web → verificar → *Sitemaps* → enviar `sitemap-index.xml`.
+- [ ] **Bing Webmaster Tools** (*bing.com/webmasters*): importar la web desde Search Console (después de verificarla en Google). ChatGPT busca con Bing.
 - [x] ~~Verificar Google Business Profile~~ → ya verificada: 4,5 ★, 12 reseñas, 399 interacciones.
 - [x] ~~Completar la ficha~~ → subido (5-dic-2026): categorías, descripción, horario, zonas, contacto.
 - [ ] **Nombre de la ficha:** quedó "Vivero Campoverde Sixto Ivan". Cambiar a **"Vivero Campoverde"** (igual que la web), salvo que el letrero del local diga otra cosa.
@@ -75,7 +77,7 @@ Todos los datos salen de `src/shared/config/site.ts`: al cambiar un dato ahí se
 
 - [x] ~~Publicar en Netlify~~ → https://viverocampoverde.netlify.app (5-dic-2026), conectado a GitHub: cada push a `main` se publica solo.
 - [ ] **Comprar el dominio** (recomendado `viverocampoverde.com`) y conectarlo en Netlify (*Domain management*). No hace falta tocar el código: la web toma el dominio de Netlify sola.
-- [ ] **Enlace real de la tienda virtual** (hoy apunta a `tienda.example.com`), o decidir quitar la sección.
+- [ ] **Tienda virtual:** el botón "Ir a la tienda" apunta a `tienda.example.com` (enlace roto en la web publicada). Decidir: pasar el enlace real o cambiarlo por "Pedir por WhatsApp".
 
 ### Contenido
 
@@ -94,6 +96,8 @@ Todos los datos salen de `src/shared/config/site.ts`: al cambiar un dato ahí se
 - [ ] Dar de alta la web en Google Search Console y Bing Webmaster Tools, y enviar el sitemap.
 - [ ] Añadir las redes sociales a `sameAs` en `site.ts` (la ficha de Google ya está).
 - [ ] Mostrar las estrellas y reseñas de Google en la web.
+- [ ] Poner la etiqueta de verificación de Search Console en la web cuando llegue.
+- [ ] Pregunta frecuente de stock: "¿Cómo sé si tienen la planta que busco?" → pedir fotos por WhatsApp antes de venir (lo piden dos reseñas).
 - [ ] Preguntas frecuentes de métodos de pago y de plantas (poca luz, clima de Guayaquil).
 - [ ] Fotos reales en la web con texto alternativo descriptivo.
 - [ ] Páginas propias por servicio: `/arreglo-de-jardines`, `/plantas-de-interior`, `/plantas-de-exterior`, `/empresas`, `/entregas`.
