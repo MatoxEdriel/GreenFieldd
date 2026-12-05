@@ -94,7 +94,7 @@ Todos los datos salen de `src/shared/config/site.ts`: al cambiar un dato ahí se
 ### Lo hago yo cuando lleguen los datos
 
 - [ ] Cuando esté publicada: poner la web en la ficha de Google (*Edit profile → Contact → Website*).
-- [ ] Dar de alta la web en Google Search Console y Bing Webmaster Tools, y enviar el sitemap.
+- [x] ~~Dar de alta la web en Google Search Console y enviar el sitemap~~ → hecho (5-dic-2026). Falta Bing (arriba, en Google GEO).
 - [ ] Añadir las redes sociales a `sameAs` en `site.ts` (la ficha de Google ya está).
 - [ ] Mostrar las estrellas y reseñas de Google en la web.
 - [x] ~~Poner la etiqueta de verificación de Search Console en la web~~ → hecho (`siteConfig.verification.google`).
