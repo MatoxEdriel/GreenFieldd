@@ -33,7 +33,6 @@ src/
 │   │   └── index.ts    # API pública de la feature
 │   ├── shop/          # Tienda virtual (enlace externo)
 │   ├── clients/
-│   ├── manifesto/
 │   ├── location/
 │   └── contact/       # WhatsApp con tema prellenado
 ├── shared/             # Código compartido entre features
