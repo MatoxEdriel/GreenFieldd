@@ -14,7 +14,7 @@ Copiar **exactamente igual** en la web, Google, Bing, Apple Maps, redes y direct
 | Dirección | Mz. 1 Villa 1, Coop. Quisquis, Guayaquil 090507, Ecuador |
 | WhatsApp / teléfono | +593 98 861 6634 |
 | Email | ga99buggi@gmail.com |
-| Web | _pendiente (dominio)_ |
+| Web | https://viverocampoverde.netlify.app |
 | Horario | Lunes a viernes 08:00–16:30 · Sábados 08:00–14:00 · Domingos cerrado |
 | Locales | Uno solo |
 | Experiencia | 30 años vendiendo plantas |
@@ -41,12 +41,15 @@ Copiar **exactamente igual** en la web, Google, Bing, Apple Maps, redes y direct
 | Email y WhatsApp reales | `src/shared/config/site.ts` |
 | Logo, favicon e iconos | `design/logo/`, `public/` |
 
+La web está en **https://viverocampoverde.netlify.app** (Netlify, conectado a GitHub: cada push a `main` se publica solo). Si se conecta un dominio propio en Netlify, la web lo toma sola.
+
 Todos los datos salen de `src/shared/config/site.ts`: al cambiar un dato ahí se actualizan la web, el Schema, `llms.txt`, el sitemap y `robots.txt`.
 
 ## Pendiente
 
 ### Google (GEO)
 
+- [ ] **Poner la web en la ficha:** *Edit profile → Contact → Website* → `https://viverocampoverde.netlify.app`.
 - [x] ~~Verificar Google Business Profile~~ → ya verificada: 4,5 ★, 12 reseñas, 399 interacciones.
 - [x] ~~Completar la ficha~~ → subido (5-dic-2026): categorías, descripción, horario, zonas, contacto.
 - [ ] **Nombre de la ficha:** quedó "Vivero Campoverde Sixto Ivan". Cambiar a **"Vivero Campoverde"** (igual que la web), salvo que el letrero del local diga otra cosa.
@@ -70,7 +73,7 @@ Todos los datos salen de `src/shared/config/site.ts`: al cambiar un dato ahí se
 
 ### Web y dominio
 
-- [ ] **Publicar en Netlify** (ya configurado: `netlify.toml`). Netlify da una dirección gratis `*.netlify.app`.
+- [x] ~~Publicar en Netlify~~ → https://viverocampoverde.netlify.app (5-dic-2026), conectado a GitHub: cada push a `main` se publica solo.
 - [ ] **Comprar el dominio** (recomendado `viverocampoverde.com`) y conectarlo en Netlify (*Domain management*). No hace falta tocar el código: la web toma el dominio de Netlify sola.
 - [ ] **Enlace real de la tienda virtual** (hoy apunta a `tienda.example.com`), o decidir quitar la sección.
 
