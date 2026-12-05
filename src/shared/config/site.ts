@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: 'Vivero Campoverde',
-  url: 'https://example.com',
+  url: 'https://viverocampoverde.netlify.app',
   title: 'Vivero Campoverde | Plantas y arreglo de jardines en Guayaquil',
   summary:
     'Vivero en Guayaquil con 30 años vendiendo plantas de interior y exterior. También arregla y limpia jardines y hace entregas a domicilio para hogares y empresas, con trato directo y a medida.',
