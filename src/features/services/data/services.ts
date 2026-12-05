@@ -11,7 +11,7 @@ export const services: Service[] = [
     id: 'plantas-exterior',
     icon: 'exterior',
     title: 'Plantas de exterior y jardín',
-    description: 'Ornamentales, frutales y arbustos cultivados para crecer fuertes.',
+    description: 'Ornamentales, frutales y arbustos sanos, listos para tu jardín.',
   },
   {
     id: 'asesoria',

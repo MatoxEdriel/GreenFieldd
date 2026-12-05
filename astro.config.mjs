@@ -1,7 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import { siteConfig } from './src/shared/config/site.ts';
 
-// https://astro.build/config
 export default defineConfig({
-  site: 'https://example.com',
+  site: process.env.URL || siteConfig.url,
+  integrations: [sitemap()],
 });

@@ -1,6 +1,10 @@
 export const siteConfig = {
   name: 'Vivero Campoverde',
-  description: 'Vivero Campoverde: plantas cultivadas con cuidado para tu hogar y tu jardín.',
+  url: 'https://example.com',
+  title: 'Vivero Campoverde | Plantas y arreglo de jardines en Guayaquil',
+  summary:
+    'Vivero en Guayaquil con 30 años vendiendo plantas de interior y exterior. También arregla y limpia jardines y hace entregas a domicilio para hogares y empresas, con trato directo y a medida.',
+  description: 'Vivero Campoverde en Guayaquil: plantas de interior y exterior, arreglo y limpieza de jardines para hogares y empresas.',
   lang: 'es',
   themeColor: '#f4f1ea',
   nav: [
@@ -12,16 +16,40 @@ export const siteConfig = {
     { label: 'Contacto', href: '#contacto' },
   ],
   contact: {
-    email: 'contacto@example.com',
+    email: 'ga99buggi@gmail.com',
     phone: '' as string,
-    whatsapp: '593900000000',
+    whatsapp: '593988616634',
+    whatsappDisplay: '+593 98 861 6634',
   },
+  yearsInBusiness: 30,
+  areaServed: ['Guayaquil', 'Samborondón', 'Vía a la Costa', 'Chongón'],
+  openingHours: [
+    { label: 'Lunes a viernes', days: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes'], opens: '08:00', closes: '16:30' },
+    { label: 'Sábados', days: ['sábado'], opens: '08:00', closes: '14:00' },
+  ],
+  offers: [
+    'Venta de plantas de interior',
+    'Venta de plantas de exterior: ornamentales, frutales y arbustos',
+    'Arreglo de jardines',
+    'Limpieza y mantenimiento de jardines',
+    'Asesoría para elegir y cuidar plantas',
+    'Pedidos de plantas para empresas',
+    'Entrega a domicilio y fletes',
+  ],
+  googleBusiness: {
+    profileUrl: 'https://www.google.com/maps?cid=6593165375427635133',
+    shareUrl: 'https://share.google/cBrhZ07doAqjp9RoP',
+  },
+  sameAs: [] as string[],
   shop: {
     url: 'https://tienda.example.com',
   },
   location: {
     address: 'Mz. 1 Villa 1, Coop. Quisquis',
     city: 'Guayaquil, Ecuador',
+    locality: 'Guayaquil',
+    region: 'Guayas',
+    country: 'EC',
     postalCode: '090507',
     mapsQuery: 'Vivero Campoverde Campoverde Sixto Ivan',
     lat: -2.1613101,

@@ -1,31 +1,42 @@
 ---
-import { Picture } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Container from '@shared/components/ui/Container.astro';
 import Button from '@shared/components/ui/Button.astro';
-import heroImage from '@assets/images/hero-campo.jpg';
+import panorama from '@assets/images/campoverde-hero-panoramico.webp';
+import retrato from '@assets/images/campoverde-hero-movil.webp';
+
+const [portraitAvif, landscapeAvif] = await Promise.all([
+  getImage({ src: retrato, widths: [480, 768, retrato.width], format: 'avif', quality: 80 }),
+  getImage({ src: panorama, widths: [768, 1280, panorama.width], format: 'avif', quality: 80 }),
+]);
 ---
 
 <section id="inicio" class="hero" data-hero>
   <div class="hero__media" data-hero-media>
-    <Picture
-      src={heroImage}
-      formats={['avif', 'webp']}
-      widths={[768, 1280, 1920, 2560, 3000]}
-      sizes="100vw"
-      quality={80}
-      alt="Colinas verdes bajo un cielo nublado"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <picture>
+      <source media="(orientation: portrait)" type="image/avif" srcset={portraitAvif.srcSet.attribute} sizes="100vw" />
+      <source media="(orientation: portrait)" type="image/webp" srcset={retrato.src} />
+      <source type="image/avif" srcset={landscapeAvif.srcSet.attribute} sizes="100vw" />
+      <Image
+        src={panorama}
+        widths={[768, 1280, panorama.width]}
+        sizes="100vw"
+        format="webp"
+        quality={80}
+        alt="Sendero de tierra entre palmeras y plantas con flores en el vivero Campoverde"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </picture>
   </div>
   <div class="hero__overlay"></div>
 
   <Container class="hero__content">
     <div data-hero-content>
       <p class="hero__eyebrow" data-hero-fade>Vivero Campoverde</p>
-      <h1 class="hero__title" data-hero-title>Plantas cultivadas con paciencia</h1>
+      <h1 class="hero__title" data-hero-title>Plantas y jardines con trato cercano</h1>
       <p class="hero__subtitle" data-hero-fade>
-        Plantas sanas y bien cuidadas para tu hogar y tu jardín, con la asesoría de quienes las cultivan.
+        Plantas sanas para tu hogar, tu jardín o tu empresa, y el cuidado de tus espacios verdes, con atención directa y a tu medida.
       </p>
       <div class="hero__actions" data-hero-fade>
         <Button href="#contacto">Contáctanos</Button>
@@ -64,7 +75,9 @@ import heroImage from '@assets/images/hero-campo.jpg';
   .hero__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, color-mix(in srgb, var(--color-overlay) 75%, transparent) 0%, color-mix(in srgb, var(--color-overlay) 15%, transparent) 55%, transparent);
+    background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-bg) 85%, transparent), color-mix(in srgb, var(--color-bg) 72%, transparent) 3.75rem, transparent 7.5rem),
+      linear-gradient(to top, color-mix(in srgb, var(--color-overlay) 75%, transparent), color-mix(in srgb, var(--color-overlay) 28%, transparent) 55%, transparent);
   }
   :global(.hero__content) {
     position: relative;

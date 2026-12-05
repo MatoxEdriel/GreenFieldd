@@ -18,9 +18,9 @@ export function initAboutAnimations(root: HTMLElement): void {
 
   gsap.fromTo(
     image,
-    { yPercent: -8 },
+    { yPercent: -1 },
     {
-      yPercent: 8,
+      yPercent: 1,
       ease: 'none',
       scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
     },

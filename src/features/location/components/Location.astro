@@ -5,6 +5,7 @@ import { siteConfig } from '@shared/config/site';
 import { directionsUrl, mapEmbedUrl } from '@shared/utils/maps';
 
 const { address, city } = siteConfig.location;
+const { openingHours } = siteConfig;
 ---
 
 <section id="ubicacion" class="visit">
@@ -13,6 +14,14 @@ const { address, city } = siteConfig.location;
       <IsoIllustration name="ubicacion" size="clamp(6.5rem, 10vw, 8.5rem)" class="visit__art" />
       <h2 class="visit__title" data-reveal>Visítanos</h2>
       <p class="visit__address" data-reveal>{address}, {city.split(',')[0]}</p>
+      <dl class="visit__hours" data-reveal>
+        {openingHours.map((slot) => (
+          <div>
+            <dt>{slot.label}</dt>
+            <dd>{slot.opens} – {slot.closes}</dd>
+          </div>
+        ))}
+      </dl>
       <a class="visit__link" href={directionsUrl} target="_blank" rel="noopener" data-reveal>
         Cómo llegar <span aria-hidden="true">→</span>
       </a>
@@ -49,7 +58,25 @@ const { address, city } = siteConfig.location;
   }
   .visit__address {
     color: var(--color-text-muted);
+    margin: 0 0 1rem;
+  }
+  .visit__hours {
+    display: grid;
+    gap: 0.25rem;
     margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+  }
+  .visit__hours div {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .visit__hours dt {
+    color: var(--color-text);
+  }
+  .visit__hours dd {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
   }
   .visit__link {
     display: inline-block;

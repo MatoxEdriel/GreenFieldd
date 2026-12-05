@@ -1,16 +1,16 @@
 ---
 import { Picture } from 'astro:assets';
 import Container from '@shared/components/ui/Container.astro';
-import aboutImage from '@assets/images/nosotros-campo.jpg';
+import aboutImage from '@assets/images/campoverde-nosotros-plantas.webp';
 ---
 
 <section id="nosotros" class="about" data-about>
   <Container class="about__grid">
     <div class="about__text">
       <p class="about__eyebrow" data-reveal>Nosotros</p>
-      <h2 class="about__title" data-reveal>Cultivamos con paciencia, como se hacía antes.</h2>
+      <h2 class="about__title" data-reveal>Trato cercano, como se hacía antes.</h2>
       <p class="about__body" data-reveal>
-        Breve descripción de Vivero Campoverde: historia, misión y visión.
+        Llevamos 30 años vendiendo plantas en Guayaquil. Llenamos de verde hogares y empresas: elegimos plantas sanas, arreglamos y limpiamos jardines, y trabajamos de forma directa, adaptándonos a lo que cada cliente necesita.
       </p>
     </div>
 
@@ -18,11 +18,12 @@ import aboutImage from '@assets/images/nosotros-campo.jpg';
       <div class="about__image" data-about-image>
         <Picture
           src={aboutImage}
-          formats={['avif', 'webp']}
-          widths={[480, 800, 1200, 1600, 2400]}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[480, 800, aboutImage.width]}
           sizes="(max-width: 900px) 100vw, 50vw"
           quality={80}
-          alt="Pradera junto a un río con bosque y niebla al fondo"
+          alt="Plantas con flores rojas, rosas y violetas en bolsas de vivero sobre una mesa de madera"
         />
       </div>
     </div>
@@ -71,7 +72,7 @@ import aboutImage from '@assets/images/nosotros-campo.jpg';
   }
   .about__image {
     position: absolute;
-    inset: -10% 0;
+    inset: -1.25% 0;
     will-change: transform;
   }
   .about__image :global(img) {
