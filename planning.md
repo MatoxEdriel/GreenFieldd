@@ -52,7 +52,7 @@ Todos los datos salen de `src/shared/config/site.ts`: al cambiar un dato ahí se
 - [x] ~~Poner la web en la ficha~~ → hecho (5-dic-2026).
 - [ ] **Google Search Console:** *search.google.com/search-console* → *Add property* → *URL prefix* → `https://viverocampoverde.netlify.app` → método *HTML tag* → pasar la etiqueta `<meta name="google-site-verification" ...>` para ponerla en la web → verificar → *Sitemaps* → enviar `sitemap-index.xml`.
 - [ ] **Solicitar indexación (reintentar):** el 5-dic-2026 Search Console dio "Cuota superada". Volver a intentarlo: *Inspección de URLs* → `https://viverocampoverde.netlify.app/` → *Solicitar indexación*. El sitemap ya está bien: `sitemap-0.xml` salió *Correcto* el 5-dic-2026 (1 URL descubierta).
-- [ ] **Bing Webmaster Tools** (*bing.com/webmasters*): importar la web desde Search Console (después de verificarla en Google). ChatGPT busca con Bing.
+- [x] ~~**Bing Webmaster Tools**~~ → hecho (5-dic-2026, importado desde Search Console). Revisar en *Sitemaps* que esté `sitemap-index.xml` y enviar la página de inicio en *URL Submission*. Los datos tardan hasta 48 h.
 - [x] ~~Verificar Google Business Profile~~ → ya verificada: 4,5 ★, 12 reseñas, 399 interacciones.
 - [x] ~~Completar la ficha~~ → subido (5-dic-2026): categorías, descripción, horario, zonas, contacto.
 - [ ] **Nombre de la ficha:** quedó "Vivero Campoverde Sixto Ivan". Cambiar a **"Vivero Campoverde"** (igual que la web), salvo que el letrero del local diga otra cosa.
