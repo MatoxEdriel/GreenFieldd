@@ -1,5 +1,6 @@
 export const siteConfig = {
   name: 'Vivero Campoverde',
+  alternateName: 'Vivero Campoverde Guayaquil',
   url: 'https://viverocampoverde.netlify.app',
   title: 'Vivero Campoverde | Plantas y arreglo de jardines en Guayaquil',
   summary:

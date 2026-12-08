@@ -10,6 +10,21 @@ const dayNames: Record<string, string> = {
   domingo: 'Sunday',
 };
 
+export function buildWebSite(site: URL) {
+  const { name, alternateName, lang } = siteConfig;
+  const url = new URL('/', site).href;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${url}#sitio`,
+    name,
+    alternateName,
+    url,
+    inLanguage: lang,
+  };
+}
+
 export function buildLocalBusiness(site: URL) {
   const { name, summary, contact, location, areaServed, openingHours, offers, sameAs, googleBusiness } = siteConfig;
   const url = new URL('/', site).href;
