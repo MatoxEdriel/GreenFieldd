@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { siteConfig } from '@shared/config/site';
 import { faq } from '@features/faq';
 import { clients } from '@features/clients';
+import { upcomingServices } from '@features/services';
 
 export const GET: APIRoute = ({ site }) => {
   const { name, summary, contact, location, areaServed, offers, openingHours, sameAs, yearsInBusiness, googleBusiness } = siteConfig;
@@ -36,6 +37,10 @@ export const GET: APIRoute = ({ site }) => {
     '## Productos y servicios',
     '',
     ...offers.map((offer) => `- ${offer}`),
+    '',
+    '## Próximamente (aún no disponible)',
+    '',
+    ...upcomingServices.map((service) => `- ${service.title}: ${service.description}`),
     '',
     '## Clientes',
     '',

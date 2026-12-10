@@ -20,3 +20,20 @@ export const services: Service[] = [
     description: 'Te ayudamos a elegir y cuidar cada planta según tu espacio.',
   },
 ];
+
+export const upcomingServices: Service[] = [
+  {
+    id: 'plantas-para-regalar',
+    icon: 'regalo',
+    title: 'Plantas para regalar',
+    description: 'Una planta lista para regalar, con su envoltura y una tarjeta, para cumpleaños, aniversarios o para agradecer.',
+    soon: true,
+  },
+  {
+    id: 'maceteros-de-madera',
+    icon: 'madera',
+    title: 'Maceteros y adornos de madera',
+    description: 'Maceteros, jardineras y adornos de madera hechos para lucir tus plantas en casa o en el jardín.',
+    soon: true,
+  },
+];

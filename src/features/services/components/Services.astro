@@ -1,12 +1,19 @@
 ---
 import Section from '@shared/components/ui/Section.astro';
 import ServiceCard from './ServiceCard.astro';
-import { services } from '../data/services';
+import { services, upcomingServices } from '../data/services';
 ---
 
 <Section id="servicios" title="Servicios" variant="surface">
   <div class="services__grid">
     {services.map((service) => <ServiceCard service={service} />)}
+  </div>
+
+  <div class="services__upcoming" id="proximamente">
+    <h3 class="services__subtitle" data-reveal>Muy pronto en el vivero</h3>
+    <div class="services__grid services__grid--upcoming">
+      {upcomingServices.map((service) => <ServiceCard service={service} />)}
+    </div>
   </div>
 </Section>
 
@@ -16,5 +23,16 @@ import { services } from '../data/services';
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 1.5rem;
+  }
+  .services__upcoming {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .services__subtitle {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    margin: 0 0 1.75rem;
+    color: var(--color-primary-strong);
+  }
+  .services__grid--upcoming {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   }
 </style>
